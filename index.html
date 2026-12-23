@@ -255,9 +255,9 @@
     background: repeating-linear-gradient(to bottom, transparent 0 9px, rgb(255 214 150 / .55) 9px 10px, transparent 10px 23px),
       repeating-linear-gradient(to bottom, transparent 0 5px, rgb(255 220 160 / .35) 5px 6px, transparent 6px 13px),
       linear-gradient(to bottom, rgb(255 190 110 / .5), rgb(255 160 90 / .1));
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgb(0 0 0 / .5) 22%, #000 50%, rgb(0 0 0 / .5) 78%, transparent 100%), linear-gradient(to bottom, #000 0%, #000 20%, transparent 62%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgb(0 0 0 / .5) 22%, #000 50%, rgb(0 0 0 / .5) 78%, transparent 100%), linear-gradient(to bottom, #000 0%, #000 31.6%, transparent 98%);
     -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(to right, transparent 0%, rgb(0 0 0 / .5) 22%, #000 50%, rgb(0 0 0 / .5) 78%, transparent 100%), linear-gradient(to bottom, #000 0%, #000 20%, transparent 62%);
+    mask-image: linear-gradient(to right, transparent 0%, rgb(0 0 0 / .5) 22%, #000 50%, rgb(0 0 0 / .5) 78%, transparent 100%), linear-gradient(to bottom, #000 0%, #000 31.6%, transparent 98%);
     mask-composite: intersect; }
   .real { position: absolute; inset: 0; visibility: hidden; --ix: 50%; --iy: 40%; --ir: 0px;
     -webkit-mask-image: radial-gradient(circle at var(--ix) var(--iy), #000 calc(var(--ir) - 90px), transparent var(--ir));
@@ -569,6 +569,54 @@
   .odo .d { width: .62em; text-align: center; }
   .zone__label h3 { font-size: clamp(1.6rem, 2.4vw, 2.2rem); }
 
+
+  /* ===== 23 Dec 2026: lighter page ===== */
+  /* look B's day and night colours are nearly the same: the last section simply has the night ones,
+     instead of the whole page changing colour during the sunset */
+  .book { --sc-canvas: var(--dusk-canvas); --sc-surface: var(--dusk-surface); background: var(--sc-canvas); }
+  .bar[data-tone="paper"] { background: var(--sc-canvas); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .dock { background: var(--sc-canvas) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .gteaser__list a { background: rgb(19 37 52 / .9); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .sc-grain::before { inset: 0; background: url(assets/grain.png); }
+  @media (max-width: 860px) { .sc-grain { display: none; } }
+  /* endless animations only run while their element is on screen (.run is set by the page) */
+  .motion .stars:not(.run) i, .motion .map:not(.run) .home-ring, .motion .btn--solid::after { animation: none; }
+  .motion .btn--solid.shine::after { animation: ovsShine 1.25s cubic-bezier(.4,0,.2,1) 1; }   /* one glint at a time, started by the page */
+  @keyframes ovsShine { from { transform: translateX(-130%); } to { transform: translateX(130%); } }
+  .motion .rv-track:not(.run) { animation-play-state: paused; }
+  .tap-hint { position: relative; }
+  .tap-hint::before { animation: none; }
+  .tap-hint::after { content: ""; position: absolute; left: 0; top: 50%; width: .55rem; height: .55rem; margin-top: -.275rem; border-radius: 50%; border: 1px solid var(--sun); opacity: 0; }
+  .motion .tap-hint.run::after { animation: ovsHint2 2.2s ease-out infinite; }
+  @keyframes ovsHint2 { 0% { transform: scale(1); opacity: .8; } 70%, 100% { transform: scale(3); opacity: 0; } }
+  .motion [data-unveil] > img, .motion [data-float] { will-change: translate; }
+  .view .rail { will-change: transform; }
+
+  /* hero: the sky layer fades out at its top edge into this colour, so no line shows while zooming */
+  .arrive .sky-fill { background: linear-gradient(rgb(10 94 168) 0 60%, #2a5fb2); }
+  picture { display: contents; }
+  @media (min-width: 861px) { .layer--room { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 5%, #000 91%, transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 5%, #000 91%, transparent 100%); } }
+  .layer--sky, .layer--land { width: 3200px; height: 1425px; }
+  @media (max-aspect-ratio: 85/100) { .layer--sky, .layer--land { width: 1600px; } }
+  /* sunset: the photo is fully open, so its (costly) mask goes */
+  .real.is-open { -webkit-mask-image: none; mask-image: none; }
+  /* the shimmer only covers the strip of sea it is drawn on */
+  .glitter { -webkit-mask-size: 5500px 1425px; mask-size: 5500px 1425px; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+
+  /* photo captions stay readable on small cards */
+  @media (max-width: 860px) {
+    .zone--c .zone__frame { aspect-ratio: 4 / 3; }
+    .zone__frame::after { background: linear-gradient(to top, rgb(9 15 23 / .92) 0%, rgb(9 15 23 / .78) 34%, rgb(9 15 23 / .34) 58%, transparent 78%); }
+    .zone__label { text-shadow: 0 1px 10px rgb(6 12 20 / .55); }
+  }
+  /* desktop: the WhatsApp button no longer sits on the small print or the view labels */
+  @media (min-width: 861px) {
+    .sunset .credit { right: max(var(--sc-gutter), 8rem); }
+    .gt-cred { right: 8rem; }
+    .wa-fab { transition: transform 220ms cubic-bezier(.3,1.5,.5,1), box-shadow 220ms var(--sc-ease-out), background-color 160ms, scale 220ms, visibility 220ms; }
+    .wa-fab.is-off { scale: .5; visibility: hidden; }
+  }
+
 </style>
 </head>
 <body>
@@ -607,8 +655,8 @@
   <section id="arrive" class="arrive" data-sc-act="pin" data-sc-span="2.4" data-tone="dark">
     <div data-sc-stage class="on-dark">
       <div class="sky-fill" aria-hidden="true"></div>
-      <img class="layer layer--sky"  src="assets/pano.webp"      width="5500" height="1425" alt="" decoding="async">
-      <img class="layer layer--land" src="assets/pano-land.webp" width="5500" height="1425" alt="" decoding="async">
+      <picture><source media="(max-aspect-ratio: 85/100)" srcset="assets/hero-sky-m.webp" width="1600" height="1425"><img class="layer layer--sky" src="assets/hero-sky.webp" width="3200" height="1425" alt="" decoding="async"></picture>
+      <picture><source media="(max-aspect-ratio: 85/100)" srcset="assets/hero-land-m.webp" width="1600" height="1425"><img class="layer layer--land" src="assets/hero-land.webp" width="3200" height="1425" alt="" decoding="async"></picture>
       <div class="room-wall room-wall--l" aria-hidden="true"></div>
       <div class="room-wall room-wall--r" aria-hidden="true"></div>
       <img class="layer layer--room" src="assets/v2/room.webp" width="1080" height="1920" alt="The studio's living room, looking through the glass doors to the balcony, the sea and La Gomera." data-i18n-alt="altRoom" fetchpriority="high">
@@ -640,7 +688,7 @@
           <p class="lede" data-i18n="viewP">Stitched from a phone video filmed on the balcony. Left is the open sea, right is the coast and the hills.</p>
         </div>
         <figure>
-          <img src="assets/pano.webp" width="5500" height="1425" alt="Daytime panorama from the balcony: the Atlantic, La Gomera on the horizon, a small beach below the cliff, white terraced hotels and the hills inland." data-i18n-alt="altPano" loading="lazy" decoding="async">
+          <img src="assets/pano-3300.webp" srcset="assets/pano-3300.webp 3300w, assets/pano-4200.webp 4200w, assets/pano.webp 5500w" sizes="(max-width: 860px) 1400px, min(239svh, 2700px)" width="5500" height="1425" alt="Daytime panorama from the balcony: the Atlantic, La Gomera on the horizon, a small beach below the cliff, white terraced hotels and the hills inland." data-i18n-alt="altPano" loading="lazy" decoding="async">
           <div class="tag" style="left:6%;--lead:9rem"><b data-i18n="t1">The Atlantic</b><span data-i18n="t1s">Straight out from the balcony.</span></div>
           <div class="tag" style="left:21%;--lead:3.5rem"><b data-i18n="t2">Two small beaches</b><span data-i18n="t2s">At the foot of the cliff, about five minutes on foot.</span></div>
           <div class="tag" style="left:34%;--lead:24rem"><b>La Gomera</b><span data-i18n="t3s">The next island to the west. Clear most days.</span></div>
@@ -666,14 +714,14 @@
       <div class="zones">
         <figure class="zone zone--a" data-zone>
           <div class="zone__frame" data-unveil>
-            <img src="assets/v2/living.webp" width="1280" height="853" alt="The living area with an armchair, the kitchenette behind it and a sea painting on the wall." data-i18n-alt="altLiving" loading="lazy" decoding="async">
+            <img src="assets/v2/living.webp" srcset="assets/v2/living-m.webp 1100w, assets/v2/living.webp 2000w" sizes="(max-width: 860px) 100vw, 46vw" width="1280" height="853" alt="The living area with an armchair, the kitchenette behind it and a sea painting on the wall." data-i18n-alt="altLiving" loading="lazy" decoding="async">
             <div class="zone__label">
               <span class="kick" data-i18n="z1k">Living &amp; kitchen</span>
               <h3 data-i18n-html="z1h">Coffee with a <em>sea view</em></h3>
               <div class="thumbs" role="group" aria-label="Photos" data-i18n-aria="ariaPhotos">
-                <button type="button" aria-pressed="true" data-src="assets/v2/living.webp" data-alt="The living area and the kitchenette." aria-label="The living area and the kitchenette." data-i18n-dalt="dLiving"><img src="assets/v2/living-t.webp" alt="" loading="lazy"></button>
-                <button type="button" aria-pressed="false" data-src="assets/v2/studio.webp" data-alt="The whole studio, looking towards the balcony." aria-label="The whole studio, looking towards the balcony." data-i18n-dalt="dStudio"><img src="assets/v2/studio-t.webp" alt="" loading="lazy"></button>
-                <button type="button" aria-pressed="false" data-src="assets/v2/armchair.webp" data-alt="An armchair with sea-coloured cushions." aria-label="An armchair with sea-coloured cushions." data-i18n-dalt="dArmchair"><img src="assets/v2/armchair-t.webp" alt="" loading="lazy"></button>
+                <button type="button" aria-pressed="true" data-src="assets/v2/living.webp" data-set="assets/v2/living-m.webp 1100w, assets/v2/living.webp 2000w" data-alt="The living area and the kitchenette." aria-label="The living area and the kitchenette." data-i18n-dalt="dLiving"><img src="assets/v2/living-t.webp" alt="" loading="lazy"></button>
+                <button type="button" aria-pressed="false" data-src="assets/v2/studio.webp" data-set="assets/v2/studio-m.webp 1100w, assets/v2/studio.webp 1280w" data-alt="The whole studio, looking towards the balcony." aria-label="The whole studio, looking towards the balcony." data-i18n-dalt="dStudio"><img src="assets/v2/studio-t.webp" alt="" loading="lazy"></button>
+                <button type="button" aria-pressed="false" data-src="assets/v2/armchair.webp" data-set="assets/v2/armchair-m.webp 1100w, assets/v2/armchair.webp 2000w" data-alt="An armchair with sea-coloured cushions." aria-label="An armchair with sea-coloured cushions." data-i18n-dalt="dArmchair"><img src="assets/v2/armchair-t.webp" alt="" loading="lazy"></button>
               </div>
             </div>
           </div>
@@ -681,14 +729,14 @@
         </figure>
         <figure class="zone zone--b" data-zone>
           <div class="zone__frame" data-unveil>
-            <img src="assets/v2/bed.webp" width="677" height="900" alt="The double bed with a white headboard and navy cushions." data-i18n-alt="altBed" loading="lazy" decoding="async">
+            <img src="assets/v2/bed.webp" srcset="assets/v2/bed-m.webp 1100w, assets/v2/bed.webp 1505w" sizes="(max-width: 860px) 100vw, 33vw" width="677" height="900" alt="The double bed with a white headboard and navy cushions." data-i18n-alt="altBed" loading="lazy" decoding="async">
             <div class="zone__label">
               <span class="kick" data-i18n="z2k">Sleep &amp; shower</span>
               <h3 data-i18n-html="z2h">Anchors and <em>stars</em></h3>
               <div class="thumbs" role="group" aria-label="Photos" data-i18n-aria="ariaPhotos">
-                <button type="button" aria-pressed="true" data-src="assets/v2/bed.webp" data-alt="The double bed." aria-label="The double bed." data-i18n-dalt="dBed"><img src="assets/v2/bed-t.webp" alt="" loading="lazy"></button>
-                <button type="button" aria-pressed="false" data-src="assets/v2/headboard.webp" data-alt="Reading lamp on the wooden headboard." aria-label="Reading lamp on the wooden headboard." data-i18n-dalt="dHeadboard"><img src="assets/v2/headboard-t.webp" alt="" loading="lazy"></button>
-                <button type="button" aria-pressed="false" data-src="assets/v2/shower.webp" data-alt="The walk-in shower." aria-label="The walk-in shower." data-i18n-dalt="dShower"><img src="assets/v2/shower-t.webp" alt="" loading="lazy"></button>
+                <button type="button" aria-pressed="true" data-src="assets/v2/bed.webp" data-set="assets/v2/bed-m.webp 1100w, assets/v2/bed.webp 1505w" data-alt="The double bed." aria-label="The double bed." data-i18n-dalt="dBed"><img src="assets/v2/bed-t.webp" alt="" loading="lazy"></button>
+                <button type="button" aria-pressed="false" data-src="assets/v2/headboard.webp" data-set="assets/v2/headboard-m.webp 1100w, assets/v2/headboard.webp 2000w" data-alt="Reading lamp on the wooden headboard." aria-label="Reading lamp on the wooden headboard." data-i18n-dalt="dHeadboard"><img src="assets/v2/headboard-t.webp" alt="" loading="lazy"></button>
+                <button type="button" aria-pressed="false" data-src="assets/v2/shower.webp" data-set="assets/v2/shower-m.webp 1100w, assets/v2/shower.webp 2000w" data-alt="The walk-in shower." aria-label="The walk-in shower." data-i18n-dalt="dShower"><img src="assets/v2/shower-t.webp" alt="" loading="lazy"></button>
               </div>
             </div>
           </div>
@@ -696,14 +744,14 @@
         </figure>
         <figure class="zone zone--c" data-zone>
           <div class="zone__frame" data-unveil>
-            <img src="assets/v2/table.webp" width="1280" height="853" alt="The balcony table set with glasses and a bottle, the sea and coast behind the blue rail." data-i18n-alt="altTable" loading="lazy" decoding="async">
+            <img src="assets/v2/table.webp" srcset="assets/v2/table-m.webp 1100w, assets/v2/table.webp 2000w" sizes="(max-width: 860px) 100vw, 54vw" width="1280" height="853" alt="The balcony table set with glasses and a bottle, the sea and coast behind the blue rail." data-i18n-alt="altTable" loading="lazy" decoding="async">
             <div class="zone__label">
               <span class="kick" data-i18n="z3k">The balcony</span>
               <h3 data-i18n-html="z3h">Breakfast, <em>twelve floors up</em></h3>
               <div class="thumbs" role="group" aria-label="Photos" data-i18n-aria="ariaPhotos">
-                <button type="button" aria-pressed="true" data-src="assets/v2/table.webp" data-alt="The balcony table and the sea." aria-label="The balcony table and the sea." data-i18n-dalt="dTable"><img src="assets/v2/table-t.webp" alt="" loading="lazy"></button>
-                <button type="button" aria-pressed="false" data-src="assets/v2/chairs.webp" data-alt="Balcony chairs and a lounger." aria-label="Balcony chairs and a lounger." data-i18n-dalt="dChairs"><img src="assets/v2/chairs-t.webp" alt="" loading="lazy"></button>
-                <button type="button" aria-pressed="false" data-src="assets/v2/dusk.webp" data-alt="Dusk from the balcony." aria-label="Dusk from the balcony." data-i18n-dalt="dDusk"><img src="assets/v2/dusk-t.webp" alt="" loading="lazy"></button>
+                <button type="button" aria-pressed="true" data-src="assets/v2/table.webp" data-set="assets/v2/table-m.webp 1100w, assets/v2/table.webp 2000w" data-alt="The balcony table and the sea." aria-label="The balcony table and the sea." data-i18n-dalt="dTable"><img src="assets/v2/table-t.webp" alt="" loading="lazy"></button>
+                <button type="button" aria-pressed="false" data-src="assets/v2/chairs.webp" data-set="assets/v2/chairs-m.webp 1100w, assets/v2/chairs.webp 2000w" data-alt="Balcony chairs and a lounger." aria-label="Balcony chairs and a lounger." data-i18n-dalt="dChairs"><img src="assets/v2/chairs-t.webp" alt="" loading="lazy"></button>
+                <button type="button" aria-pressed="false" data-src="assets/v2/dusk.webp" data-set="assets/v2/dusk-m.webp 1100w, assets/v2/dusk.webp 1500w" data-alt="Dusk from the balcony." aria-label="Dusk from the balcony." data-i18n-dalt="dDusk"><img src="assets/v2/dusk-t.webp" alt="" loading="lazy"></button>
               </div>
             </div>
           </div>
@@ -728,8 +776,8 @@
         <h2 data-split data-i18n-html="downH">Twelve floors down, <em>the pool.</em></h2>
         <p class="lede" data-i18n="downP">The Paraíso del Sur pool, refurbished in 2026, with loungers and parasols round it. The building also has a massage centre with some spa facilities.</p>
       </div>
-      <figure class="p1" data-unveil><img src="assets/v2/pool.webp" width="1280" height="853" alt="The large pool at Paraíso del Sur with loungers and parasols under a blue sky." data-i18n-alt="altPool" loading="lazy" decoding="async"></figure>
-      <figure class="p2" data-float><img src="assets/v2/pool2.webp" width="946" height="712" alt="The pool with the building's terraces behind it." data-i18n-alt="altPool2" loading="lazy" decoding="async"></figure>
+      <figure class="p1" data-unveil><img src="assets/v2/pool.webp" srcset="assets/v2/pool-m.webp 1100w, assets/v2/pool.webp 2000w" sizes="(max-width: 860px) 100vw, 46vw" width="1280" height="853" alt="The large pool at Paraíso del Sur with loungers and parasols under a blue sky." data-i18n-alt="altPool" loading="lazy" decoding="async"></figure>
+      <figure class="p2" data-float><img src="assets/v2/pool2.webp" srcset="assets/v2/pool2-m.webp 1100w, assets/v2/pool2.webp 2000w" sizes="(max-width: 860px) 100vw, 30vw" width="946" height="712" alt="The pool with the building's terraces behind it." data-i18n-alt="altPool2" loading="lazy" decoding="async"></figure>
     </div>
   </section>
 
@@ -818,7 +866,7 @@
       <ol class="gteaser__list" data-sc-in data-sc-stagger="90">
         <li><a href="guide/#puertito"><img class="gt-ph" src="assets/guide/puertito-village.webp" alt="" width="1000" height="667" loading="lazy" decoding="async"><b>Chiringuito El Puertito</b><span data-i18n="gf1">Swim in the cove, then grilled fish at the beach bar.</span><i data-i18n="gf1m">About 10 min · Cash only</i></a></li>
         <li><a href="guide/#tierras"><img class="gt-ph" src="assets/guide/tierras.webp" alt="" width="1000" height="667" loading="lazy" decoding="async"><b>Tasca Tierras del Sur</b><span data-i18n="gf2">Village cooking up in the hills. We went recently and loved it.</span><i data-i18n="gf2m">About 40 min · Book ahead</i></a></li>
-        <li><a href="guide/#chimiche"><img class="gt-ph" src="assets/guide/chimiche.webp" alt="" width="1000" height="667" loading="lazy" decoding="async"><b>El Secreto de Chimiche</b><span data-i18n="gf3">The special dinner, with a Michelin Bib Gourmand.</span><i data-i18n="gf3m">About 30 min · Book ahead</i></a></li>
+        <li><a href="guide/#chimiche"><img class="gt-ph" src="assets/guide/chimiche.webp" alt="" width="1000" height="667" loading="lazy" decoding="async"><b>El Secreto de Chimiche</b><span data-i18n="gf3">For a special meal, with a Michelin Bib Gourmand.</span><i data-i18n="gf3m">About 35–40 min · Book ahead</i></a></li>
       </ol>
     </div>
   </section>
@@ -831,9 +879,9 @@
       <div class="sky sky--dusk" aria-hidden="true" style="opacity:0"></div>
       <div class="glow" aria-hidden="true"></div>
       <div class="sun" aria-hidden="true"></div>
-      <img class="pl pl--day"  src="assets/pano-land.webp"      width="5500" height="1425" alt="" loading="lazy" decoding="async">
-      <img class="pl pl--gold" src="assets/pano-land-gold.webp" width="5500" height="1425" alt="" loading="lazy" decoding="async" style="opacity:0">
-      <img class="pl pl--dusk" src="assets/pano-land-dusk.webp" width="5500" height="1425" alt="" loading="lazy" decoding="async" style="opacity:0">
+      <img class="pl pl--day"  width="3200" height="1425" alt="" decoding="async">
+      <img class="pl pl--gold" width="3200" height="1425" alt="" decoding="async" style="opacity:0">
+      <img class="pl pl--dusk" width="3200" height="1425" alt="" decoding="async" style="opacity:0">
       <div class="glitter" aria-hidden="true"><i></i></div>
       <div class="ground" aria-hidden="true"></div>
       <div class="real"><img src="assets/v2/sunset.webp" width="1600" height="1201" alt="A real sunset photographed from the balcony: the sun over the sea, the cove and the terraced hotel below." data-i18n-alt="altSunset" loading="lazy" decoding="async"></div>
@@ -872,10 +920,9 @@
       </ul>
     </div>
     <div>
-      <div class="night" aria-hidden="true"><div class="stars"></div><img src="assets/pano-land-dusk.webp" width="5500" height="1425" alt="" loading="lazy" decoding="async"></div>
+      <div class="night" aria-hidden="true"><div class="stars"></div><img src="assets/pano-land-dusk-m.webp" width="3300" height="855" alt="" loading="lazy" decoding="async"></div>
       <footer class="wrap foot">
         <span>Ocean View Studio · Paraíso del Sur · Playa Paraíso, Adeje, Tenerife</span>
-        <span><span data-i18n="licence">Licence number</span>: 4000293950362</span>
         <a href="tel:+34602527760">+34 602 52 77 60</a>
       </footer>
     </div>
@@ -894,7 +941,7 @@
   var T = {
     en: {
       tapHint: 'Tap a place to see the route on the map.',
-      nGuide: 'Guide', gK: 'Joanna’s guide', gH: 'Where we’d send <em>a friend.</em>', gP: 'Joanna’s short list: our favourite places to eat, the best beaches nearby and the days out worth taking.', gOpen: 'Open Joanna’s guide', gf1: 'Swim in the cove, then grilled fish at the beach bar.', gf1m: 'About 10 min · Cash only', gf2: 'Village cooking up in the hills. We went recently and loved it.', gf2m: 'About 40 min · Book ahead', gf3: 'The special dinner, with a Michelin Bib Gourmand.', gf3m: 'About 30 min · Book ahead',
+      nGuide: 'Guide', gK: 'Joanna’s guide', gH: 'Where we’d send <em>a friend.</em>', gP: 'Joanna’s short list: our favourite places to eat, the best beaches nearby and the days out worth taking.', gOpen: 'Open Joanna’s guide', gf1: 'Swim in the cove, then grilled fish at the beach bar.', gf1m: 'About 10 min · Cash only', gf2: 'Village cooking up in the hills. We went recently and loved it.', gf2m: 'About 40 min · Book ahead', gf3: 'For a special meal, with a Michelin Bib Gourmand.', gf3m: 'About 35–40 min · Book ahead',
       rv1: 'Location was perfect, the views from the balcony were amazing!!! The apartment was excellent for a couple and had everything we needed.', rv2: 'The view from the balcony is absolutely stunning and worth the stay in itself. The apartment block itself is very clean and clearly well maintained.', rv3: 'The ocean view from the balcony is to die for, the place is sparkly clean, the bed is very comfy, nice bathroom. Great location, it’s right across the famous Hard Rock Hotel and the bus stop is just next to it.', rv4: 'Lovely apartment, very clean &amp; the perfect size for 2 adults … nice size balcony with amazing views of the sunset in the evening.', rv5: 'Beautiful view, cozy and beautiful studio with a wonderful hostess who responded to messages immediately!', rv6: 'The apartment was fantastic, clean, like a home from home. All the extras made a difference. Fantastic view from balcony.', rvSrc: 'Booking.com guest', rvTr: '', guestsH: 'In their <em>own words.</em>', guestsP: 'Real reviews from guests who stayed here, on Booking.com.',
       q1t: '', q2t: '', q3t: '',
       skip: 'Skip to booking', book: 'Check dates on Booking', wa: 'Message us on WhatsApp',
@@ -933,14 +980,14 @@
       kBook: 'Book', bookH: 'Your balcony, <em>any night you like.</em>',
       bookP: 'Check prices and dates on Booking.com, or message us on WhatsApp to ask anything first.',
       r1: 'Adults only (21+)', r2: 'Up to 2 guests', r3: 'Self check-in from 15:00', r4: 'Prices on Booking.com', r5: 'No smoking inside, the balcony is fine',
-      licence: 'Licence number',
+      
       map: { gomera: 'La Gomera', sea: 'Atlantic', flat: 'Ocean View Studio', cristianos: 'Los Cristianos', gigantes: 'Los Gigantes', caleta: 'La Caleta', fanabe: 'Costa Adeje', airport: 'Airport (TFS)', cablecar: 'Teide' },
       a11y: { altRoom: "The studio's living room, looking through the glass doors to the balcony, the sea and La Gomera.", altPano: 'Daytime panorama from the balcony: the Atlantic, La Gomera on the horizon, a small beach below the cliff, white terraced hotels and the hills inland.', altLiving: 'The living area with an armchair, the kitchenette behind it and a sea painting on the wall.', altBed: 'The double bed with a white headboard and navy cushions.', altTable: 'The balcony table set with glasses and a bottle, the sea and coast behind the blue rail.', altPool: 'The large pool at Paraíso del Sur with loungers and parasols under a blue sky.', altPool2: "The pool with the building's terraces behind it.", altSunset: 'A real sunset photographed from the balcony: the sun over the sea, the cove and the terraced hotel below.', dLiving: 'The living area and the kitchenette.', dStudio: 'The whole studio, looking towards the balcony.', dArmchair: 'An armchair with sea-coloured cushions.', dBed: 'The double bed.', dHeadboard: 'Reading lamp on the wooden headboard.', dShower: 'The walk-in shower.', dTable: 'The balcony table and the sea.', dChairs: 'Balcony chairs and a lounger.', dDusk: 'Dusk from the balcony.', ariaSections: 'Sections', ariaLang: 'Language', ariaBook: 'Book', ariaPhotos: 'Photos', ariaMap: 'Map of south-west Tenerife and La Gomera with the studio marked.', ariaPano: 'Panorama from the balcony' },
       bookingSuffix: 'en-gb.html'
     },
     es: {
       tapHint: 'Toca un sitio para ver la ruta en el mapa.',
-      nGuide: 'Guía', gK: 'La guía de Joanna', gH: 'Adónde mandaríamos <em>a un amigo.</em>', gP: 'La lista corta de Joanna: nuestros sitios favoritos para comer, las mejores playas cercanas y las excursiones que merecen la pena.', gOpen: 'Abrir la guía de Joanna', gf1: 'Baño en la cala y después pescado a la plancha en el chiringuito.', gf1m: 'Unos 10 min · Solo efectivo', gf2: 'Cocina de pueblo en las medianías. Fuimos hace poco y nos encantó.', gf2m: 'Unos 40 min · Reservar', gf3: 'La cena especial, con un Bib Gourmand de la Guía Michelin.', gf3m: 'Unos 30 min · Reservar',
+      nGuide: 'Guía', gK: 'La guía de Joanna', gH: 'Adónde mandaríamos <em>a un amigo.</em>', gP: 'La lista corta de Joanna: nuestros sitios favoritos para comer, las mejores playas cercanas y las excursiones que merecen la pena.', gOpen: 'Abrir la guía de Joanna', gf1: 'Baño en la cala y después pescado a la plancha en el chiringuito.', gf1m: 'Unos 10 min · Solo efectivo', gf2: 'Cocina de pueblo en las medianías. Fuimos hace poco y nos encantó.', gf2m: 'Unos 40 min · Reservar', gf3: 'Para una comida especial, con un Bib Gourmand de la Guía Michelin.', gf3m: 'Unos 35–40 min · Reservar',
       rv1: '«La ubicación era perfecta y las vistas desde el balcón, increíbles. El apartamento era ideal para una pareja y tenía todo lo que necesitábamos».', rv2: '«La vista desde el balcón es absolutamente impresionante y por sí sola merece la estancia. El edificio está muy limpio y se nota bien cuidado».', rv3: '«La vista al océano desde el balcón es de ensueño, todo está impecable, la cama es muy cómoda y el baño está muy bien. Buena ubicación, justo enfrente del famoso Hard Rock Hotel y con la parada de autobús al lado».', rv4: '«Apartamento encantador, muy limpio y del tamaño perfecto para dos adultos … un balcón amplio con vistas increíbles a la puesta de sol».', rv5: '«Vista preciosa, un estudio acogedor y bonito, y una anfitriona estupenda que respondía a los mensajes al momento».', rv6: '«El apartamento era fantástico, limpio, como estar en casa. Los detalles marcaron la diferencia. Una vista fantástica desde el balcón».', rvSrc: 'Huésped en Booking.com', rvTr: 'Traducido del inglés', guestsH: 'En sus <em>propias palabras.</em>', guestsP: 'Opiniones reales de huéspedes que se alojaron aquí, en Booking.com.',
       q1t: 'Traducido: «La vista desde el balcón es absolutamente impresionante y por sí sola merece la estancia».', q2t: 'Traducido: «Un balcón de buen tamaño con vistas increíbles a la puesta de sol por la tarde».', q3t: 'Traducido: «Vista preciosa, un estudio acogedor y bonito, y una anfitriona estupenda que respondía a los mensajes al momento».',
       skip: 'Ir a reservar', book: 'Ver fechas en Booking', wa: 'Escríbenos por WhatsApp',
@@ -979,14 +1026,14 @@
       kBook: 'Reservar', bookH: 'Tu balcón, <em>la noche que quieras.</em>',
       bookP: 'Consulta precios y fechas en Booking.com, o escríbenos por WhatsApp si quieres preguntar algo antes.',
       r1: 'Solo adultos (21+)', r2: 'Hasta 2 huéspedes', r3: 'Entrada autónoma desde las 15:00', r4: 'Precios en Booking.com', r5: 'No se fuma dentro; en el balcón, sí',
-      licence: 'Número de licencia',
+      
       map: { gomera: 'La Gomera', sea: 'Atlántico', flat: 'Ocean View Studio', cristianos: 'Los Cristianos', gigantes: 'Los Gigantes', caleta: 'La Caleta', fanabe: 'Costa Adeje', airport: 'Aeropuerto (TFS)', cablecar: 'Teide' },
       a11y: { altRoom: 'El salón del estudio, mirando por las puertas de cristal hacia el balcón, el mar y La Gomera.', altPano: 'Panorámica de día desde el balcón: el Atlántico, La Gomera en el horizonte, una pequeña playa bajo el acantilado, hoteles blancos en terrazas y las montañas.', altLiving: 'La zona de estar con un sillón, la cocina detrás y un cuadro del mar en la pared.', altBed: 'La cama de matrimonio con cabecero blanco y cojines azul marino.', altTable: 'La mesa del balcón con copas y una botella, y el mar y la costa tras la barandilla azul.', altPool: 'La gran piscina de Paraíso del Sur con tumbonas y sombrillas bajo el cielo azul.', altPool2: 'La piscina con las terrazas del edificio detrás.', altSunset: 'Un atardecer real fotografiado desde el balcón: el sol sobre el mar, la cala y el hotel en terrazas.', dLiving: 'La zona de estar y la cocina.', dStudio: 'Todo el estudio, mirando hacia el balcón.', dArmchair: 'Un sillón con cojines de colores marinos.', dBed: 'La cama de matrimonio.', dHeadboard: 'Lámpara de lectura en el cabecero de madera.', dShower: 'La ducha a ras de suelo.', dTable: 'La mesa del balcón y el mar.', dChairs: 'Sillas del balcón y una tumbona.', dDusk: 'Anochecer desde el balcón.', ariaSections: 'Secciones', ariaLang: 'Idioma', ariaBook: 'Reservar', ariaPhotos: 'Fotos', ariaMap: 'Mapa del suroeste de Tenerife y La Gomera con el estudio marcado.', ariaPano: 'Panorámica desde el balcón' },
       bookingSuffix: 'es.html'
     },
     de: {
       tapHint: 'Ort antippen: Die Route erscheint auf der Karte.',
-      nGuide: 'Tipps', gK: 'Joannas Tipps', gH: 'Wohin wir <em>Freunde schicken.</em>', gP: 'Joannas kurze Liste: unsere Lieblingslokale, die besten Strände in der Nähe und die Ausflüge, die sich lohnen.', gOpen: 'Joannas Tipps öffnen', gf1: 'Erst in der Bucht baden, dann gegrillter Fisch in der Strandbar.', gf1m: 'Ca. 10 Min. · Nur Barzahlung', gf2: 'Dorfküche oben in den Hügeln. Wir waren vor Kurzem dort und begeistert.', gf2m: 'Ca. 40 Min. · Reservieren', gf3: 'Das besondere Abendessen, mit einem Bib Gourmand des Guide Michelin.', gf3m: 'Ca. 30 Min. · Reservieren',
+      nGuide: 'Tipps', gK: 'Joannas Tipps', gH: 'Wohin wir <em>Freunde schicken.</em>', gP: 'Joannas kurze Liste: unsere Lieblingslokale, die besten Strände in der Nähe und die Ausflüge, die sich lohnen.', gOpen: 'Joannas Tipps öffnen', gf1: 'Erst in der Bucht baden, dann gegrillter Fisch in der Strandbar.', gf1m: 'Ca. 10 Min. · Nur Barzahlung', gf2: 'Dorfküche oben in den Hügeln. Wir waren vor Kurzem dort und begeistert.', gf2m: 'Ca. 40 Min. · Reservieren', gf3: 'Für ein besonderes Essen, mit einem Bib Gourmand des Guide Michelin.', gf3m: 'Ca. 35–40 Min. · Reservieren',
       rv1: '„Die Lage war perfekt, der Blick vom Balkon war fantastisch. Das Apartment war ideal für ein Paar und hatte alles, was wir brauchten.“', rv2: '„Der Blick vom Balkon ist absolut atemberaubend und allein schon den Aufenthalt wert. Die Anlage ist sehr sauber und sichtlich gut gepflegt.“', rv3: '„Der Meerblick vom Balkon ist traumhaft, alles ist blitzsauber, das Bett sehr bequem, das Bad schön. Tolle Lage, direkt gegenüber dem bekannten Hard Rock Hotel, die Bushaltestelle gleich daneben.“', rv4: '„Schönes Apartment, sehr sauber und genau die richtige Größe für zwei Erwachsene … ein schön großer Balkon mit herrlichem Blick auf den Sonnenuntergang am Abend.“', rv5: '„Schöner Blick, ein gemütliches, hübsches Studio und eine wunderbare Gastgeberin, die sofort auf Nachrichten geantwortet hat.“', rv6: '„Das Apartment war fantastisch, sauber, wie ein Zuhause. Die vielen Extras haben den Unterschied gemacht. Herrlicher Blick vom Balkon.“', rvSrc: 'Gast auf Booking.com', rvTr: 'Aus dem Englischen übersetzt', guestsH: 'In ihren <em>eigenen Worten.</em>', guestsP: 'Echte Bewertungen von Gästen, die hier gewohnt haben, auf Booking.com.',
       q1t: 'Übersetzt: „Der Blick vom Balkon ist absolut atemberaubend und allein schon den Aufenthalt wert.“', q2t: 'Übersetzt: „Ein schön großer Balkon mit herrlichem Blick auf den Sonnenuntergang am Abend.“', q3t: 'Übersetzt: „Schöner Blick, ein gemütliches, hübsches Studio und eine wunderbare Gastgeberin, die sofort auf Nachrichten geantwortet hat.“',
       skip: 'Zur Buchung', book: 'Verfügbarkeit auf Booking', wa: 'Schreiben Sie uns auf WhatsApp',
@@ -1025,7 +1072,7 @@
       kBook: 'Buchen', bookH: 'Ihr Balkon, <em>an jedem Abend.</em>',
       bookP: 'Preise und freie Termine auf Booking.com, oder schreiben Sie uns vorher auf WhatsApp, wenn Sie etwas fragen möchten.',
       r1: 'Nur Erwachsene (21+)', r2: 'Bis zu 2 Gäste', r3: 'Self-Check-in ab 15:00 Uhr', r4: 'Preise auf Booking.com', r5: 'Rauchen nur auf dem Balkon',
-      licence: 'Lizenznummer',
+      
       map: { gomera: 'La Gomera', sea: 'Atlantik', flat: 'Ocean View Studio', cristianos: 'Los Cristianos', gigantes: 'Los Gigantes', caleta: 'La Caleta', fanabe: 'Costa Adeje', airport: 'Flughafen (TFS)', cablecar: 'Teide' },
       a11y: { altRoom: 'Das Wohnzimmer des Studios, mit Blick durch die Glastüren auf den Balkon, das Meer und La Gomera.', altPano: 'Tagespanorama vom Balkon: der Atlantik, La Gomera am Horizont, ein kleiner Strand unter der Klippe, weiße Terrassenhotels und die Berge.', altLiving: 'Der Wohnbereich mit Sessel, dahinter die Küchenzeile und ein Meeresbild an der Wand.', altBed: 'Das Doppelbett mit weißem Kopfteil und dunkelblauen Kissen.', altTable: 'Der Balkontisch mit Gläsern und einer Flasche, dahinter Meer und Küste hinter dem blauen Geländer.', altPool: 'Der große Pool von Paraíso del Sur mit Liegen und Sonnenschirmen unter blauem Himmel.', altPool2: 'Der Pool mit den Terrassen des Gebäudes dahinter.', altSunset: 'Ein echter Sonnenuntergang, vom Balkon fotografiert: die Sonne über dem Meer, die Bucht und das Terrassenhotel.', dLiving: 'Wohnbereich und Küchenzeile.', dStudio: 'Das ganze Studio, Blick zum Balkon.', dArmchair: 'Ein Sessel mit meerfarbenen Kissen.', dBed: 'Das Doppelbett.', dHeadboard: 'Leselampe am Holzkopfteil.', dShower: 'Die ebenerdige Dusche.', dTable: 'Der Balkontisch und das Meer.', dChairs: 'Balkonstühle und eine Liege.', dDusk: 'Abenddämmerung vom Balkon.', ariaSections: 'Bereiche', ariaLang: 'Sprache', ariaBook: 'Buchen', ariaPhotos: 'Fotos', ariaMap: 'Karte des Südwestens von Teneriffa und La Gomera mit dem Studio.', ariaPano: 'Panorama vom Balkon' },
       bookingSuffix: 'de.html'
@@ -1095,9 +1142,9 @@
         if (b.getAttribute('aria-pressed') === 'true') return;
         z.querySelectorAll('.thumbs button').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
         var thumb = b.querySelector('img');
-        var im = new Image(); im.src = b.dataset.src;
+        var im = new Image(); im.sizes = main.sizes; im.srcset = b.dataset.set; im.src = b.dataset.src;
         (im.decode ? im.decode() : Promise.resolve()).catch(function () {}).then(function () {
-          function swap() { main.src = b.dataset.src; main.alt = b.dataset.alt; }
+          function swap() { main.srcset = b.dataset.set; main.src = b.dataset.src; main.alt = b.dataset.alt; }
           if (document.startViewTransition && !reduce) {
             thumb.style.viewTransitionName = 'zone-photo';
             var vt = document.startViewTransition(function () { thumb.style.viewTransitionName = ''; main.style.viewTransitionName = 'zone-photo'; swap(); });
@@ -1136,9 +1183,10 @@
   function fitMap() {
     svg.setAttribute('viewBox', innerWidth <= 860 ? '300 290 400 330' : '70 225 680 400');
   }
-  addEventListener('resize', fitMap);
+  var mapWide = null;
+  addEventListener('resize', function () { fitMap(); if (mapWide !== null && mapWide !== innerWidth > 860) { drawMap(); if (typeof langExtras === 'function') langExtras(lang); showPlace(pinned, pinned ? document.querySelector('.places li[data-place="' + pinned + '"] .place span').textContent : ''); } });
   function drawMap() {
-    fitMap();
+    fitMap(); mapWide = innerWidth > 860;
     var t = T[lang].map, h = '';
     land.forEach(function (d) { h += '<path class="land" d="' + d + '"/>'; });
     var g = P('gomera'); h += '<text class="lab lab--isle" x="' + (g[0] - 40) + '" y="' + (g[1] + 6) + '">' + t.gomera + '</text>';
@@ -1226,15 +1274,13 @@
     return lockH;
   }
   var vw = innerWidth, vh = stableVH();
-  if (COARSE && matchMedia('(max-width: 860px)').matches) {   // phones: 3300px layers instead of 5500px (GPU memory: tiles were dropping = flicker)
-    document.querySelectorAll('.sunset .pl').forEach(function (im) { im.src = im.getAttribute('src').replace('.webp', '-m.webp'); });
-  }
   function ease(t) { return t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t); }
   function clamp01(t) { return t < 0 ? 0 : t > 1 ? 1 : t; }
   function lerp(a, b, t) { return a + (b - a) * t; }
   function prog(el) { var v = parseFloat(el.style.getPropertyValue('--sc-p')); return isNaN(v) ? 0 : v; }
   function setT(el, x, y, s) { el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + s.toFixed(5) + ')'; }
 
+  var SMALL_HERO = matchMedia('(max-aspect-ratio: 85/100)');
   function heroFrame(p) {
     var desktop = vw > vh * 0.85;
     var s0 = desktop ? vh / ROOM_H : Math.max(vw / ROOM_W, vh / ROOM_H);
@@ -1247,35 +1293,37 @@
     var rs = s0 * k;
     setT(room, cx - WIN_X * rs, cy - WIN_Y * rs, rs);
     room.style.opacity = String(1 - clamp01((e - 0.62) / 0.3));
-    var rx = cx - WIN_X * rs, rw = ROOM_W * rs, edge = vw > 860 ? 0.095 : 0;
-    wallL.style.transform = 'translate3d(' + (rx + rw * edge - vw).toFixed(1) + 'px,0,0)';
-    wallR.style.transform = 'translate3d(' + (rx + rw * (1 - edge)).toFixed(1) + 'px,0,0)';
-    var F = Math.max(vh / 1090, vw / PANO_W * 1.02);
+    wallL.style.opacity = wallR.style.opacity = room.style.opacity;   // very wide screens: the walls leave with the room
+    var rx = cx - WIN_X * rs, rw = ROOM_W * rs, edgeL = vw > 860 ? 0.05 : 0, edgeR = vw > 860 ? 0.095 : 0;
+    wallL.style.transform = 'translate3d(' + (rx + rw * edgeL - vw).toFixed(1) + 'px,0,0)';
+    wallR.style.transform = 'translate3d(' + (rx + rw * (1 - edgeR)).toFixed(1) + 'px,0,0)';
+    var small = SMALL_HERO.matches, HX = small ? 1400 : 600, F = Math.max(vh / 1090, vw / (small ? 1600 : 3200) * 1.02);
     var ax = WIN_X - PANO_OX, ay = WIN_Y - PANO_OY;
     var ps = lerp(s0, F, e);
     var px = lerp(cx0, vw / 2, e), py = lerp(cy0, vh * 0.46, e);
     var endX = desktop ? 2200 : 1880, endY = desktop ? 470 : 437;
     var axE = lerp(ax, endX, e), ayE = lerp(ay, endY, e);
-    setT(landL, px - axE * ps, py - ayE * ps, ps);
-    setT(sky, px - axE * ps, py - ayE * ps + Math.sin(Math.PI * e) * 26, ps);
+    setT(landL, px - (axE - HX) * ps, py - ayE * ps, ps);
+    setT(sky, px - (axE - HX) * ps, py - ayE * ps + Math.sin(Math.PI * e) * 26, ps);
   }
 
   function sunsetFrame(p) {
+    sunWindow();
     var mobile = vw <= 860;
     var phone = vw <= 860 && vh > vw;
     // phones: the real photo sits halfway between "fit the width" and "fill the screen"; the drawn view uses the matching zoom
     var cMid = vw / 1199 + (Math.max(vw / 1199, vh / 900) * 1.06 - vw / 1199) * ZOOM_T;
-    var F = phone ? Math.max(cMid / 1.55, vw / PANO_W) : Math.max(vh * 1.3 / PANO_H, vw / PANO_W);
+    var F = phone ? Math.max(cMid / 1.55, vw / SUN_W) : Math.max(vh * 1.3 / PANO_H, vw / SUN_W);
     var oy = vh * 0.42 - HORIZON * F;
     if (S.ground) S.ground.style.transform = 'translate3d(0,' + Math.round(oy + PANO_H * F - 70) + 'px,0)';
     var focusX = mobile ? sunX + Math.min(140, (vw * 0.18) / F) : lerp(sunX, 1835, 0.3);
-    var ox = Math.min(0, Math.max(vw - PANO_W * F, vw / 2 - focusX * F));
+    var ox = Math.min(-SUN_X * F, Math.max(vw - (SUN_X + SUN_W) * F, vw / 2 - focusX * F)), px = ox + SUN_X * F;
     if (phone) {   // drawn at its on-screen size (a 5500px layer scaled down costs far more GPU memory)
-      var pw = (PANO_W * F).toFixed(1) + 'px', ph = (PANO_H * F).toFixed(1) + 'px';
-      [S.plDay, S.plGold, S.plDusk].forEach(function (el) { if (el.style.width !== pw) { el.style.width = pw; el.style.height = ph; } setT(el, ox, oy, 1); });
-    } else [S.plDay, S.plGold, S.plDusk].forEach(function (el) { setT(el, ox, oy, F); });
-    S.glit.style.width = PANO_W + 'px'; S.glit.style.height = PANO_H + 'px';
-    setT(S.glit, ox, oy, F); S.glit.style.setProperty('--gx', sunX + 'px');
+      var pw = (SUN_W * F).toFixed(1) + 'px', ph = (PANO_H * F).toFixed(1) + 'px';
+      [S.plDay, S.plGold, S.plDusk].forEach(function (el) { if (el.style.width !== pw) { el.style.width = pw; el.style.height = ph; } setT(el, px, oy, 1); });
+    } else [S.plDay, S.plGold, S.plDusk].forEach(function (el) { setT(el, px, oy, F); });
+    if (S.glit.style.width !== '900px') { S.glit.style.width = '900px'; S.glit.style.height = '900px'; S.glit.style.setProperty('--gx', '450px'); S.glit.style.webkitMaskPosition = S.glit.style.maskPosition = -(sunX - 450) + 'px 0'; }
+    setT(S.glit, ox + (sunX - 450) * F, oy, F);
     // the drawn sunset runs over the first 72%, then the real photo takes over
     var q = reduce ? 0.86 : clamp01((p - 0.06) / 0.66);
     var alt = lerp(6.5, -1.6, q);
@@ -1298,7 +1346,7 @@
     var c = fitW ? cMid : Math.max(vw / 1199, vh / 900) * 1.06;
     var tx = fitW ? Math.min(0, Math.max(vw - 1199 * c, sx - 585 * c)) : Math.min(0, Math.max(vw - 1199 * c, sx - 585 * c));
     var ty = fitW ? Math.max(0, Math.min(vh - 900 * c, hy - 297 * c)) : Math.min(0, Math.max(vh - 900 * c, hy - 297 * c));
-    S.real.classList.toggle('is-fit', fitW);
+    flag(S.real, 'is-fit', fitW);
     S.realImg.style.transform = 'translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0) scale(' + c.toFixed(4) + ')';
     var ix = tx + 585 * c, iy = ty + 262 * c;
     var far = Math.hypot(Math.max(ix, vw - ix), Math.max(iy, vh - iy)) + 100;
@@ -1307,7 +1355,8 @@
     else { S.real.style.setProperty('--ix', ix.toFixed(0) + 'px'); S.real.style.setProperty('--iy', iy.toFixed(0) + 'px'); S.real.style.setProperty('--ir', (r * far).toFixed(0) + 'px'); }
     S.credit.style.opacity = String(1 - r);
     if (reduce) dusk = clamp01((p - 0.7) / 0.08);
-    var d = sunset.getBoundingClientRect().bottom < 0 ? 1 : dusk;
+    var d = GEO.sunset.bottom - scrollY < 0 ? 1 : dusk;
+    flag(S.real, 'is-open', r >= 1);
     setDusk(d);
   }
 
@@ -1318,20 +1367,18 @@
     var h = nightEl.offsetHeight * 3.3, w = h * PANO_W / PANO_H, sx = sunX / PANO_W * w;
     nightEl.style.setProperty('--night-left', Math.min(0, Math.max(innerWidth - w, innerWidth / 2 - sx)).toFixed(0) + 'px');
   }
-  function chrome() {
-    var mid = vh * 0.5, cur = sections[0], under = sections[0], bh = bar.offsetHeight;
-    sections.forEach(function (s) { var r = s.getBoundingClientRect(); if (r.top <= mid) cur = s; if (r.top <= bh) under = s; });
-    var tone = under.dataset.tone;
-    if (under === arrive) tone = prog(arrive) > 0.55 ? 'photo' : 'dark';
-    bar.dataset.tone = tone;
-    navLinks.forEach(function (a) { a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + cur.id)); });
-    var heroGone = arrive.getBoundingClientRect().bottom < vh * 0.6;
-    var bookIn = book.getBoundingClientRect().top < vh * 0.75;
-    var ar = document.getElementById('around').getBoundingClientRect();
-    var mapIn = vw <= 860 && ar.top < vh * 0.5 && ar.bottom > vh * 0.75;   // phones: the map section needs the whole screen
-    var vr = document.getElementById('view').getBoundingClientRect();
-    var panIn = vw <= 860 && vr.top < vh * 0.2 && vr.bottom > vh * 0.9;   // phones: panorama labels sit low
-    var on = heroGone && !bookIn && !mapIn && !panIn;
+  function chrome(y, soft) {
+    var g = GEO, mid = y + vh * 0.5, cur = g.sec[0], under = g.sec[0];
+    g.sec.forEach(function (b) { if (b.top <= mid) cur = b; if (b.top <= y + g.bar) under = b; });
+    var tone = under.el.dataset.tone;
+    if (under.el === arrive) tone = at(g.arrive, soft) > 0.55 ? 'photo' : 'dark';
+    if (bar.dataset.tone !== tone) bar.dataset.tone = tone;
+    if (chrome.cur !== cur.el.id) { chrome.cur = cur.el.id; navLinks.forEach(function (a) { a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + cur.el.id)); }); }
+    var heroGone = g.arrive.bottom - y < vh * 0.6, bookIn = g.book.top - y < vh * 0.75;
+    var mapIn = vw <= 860 && g.around.top - y < vh * 0.5 && g.around.bottom - y > vh * 0.75;   // phones: the map section needs the whole screen
+    var panIn = g.view.top - y < vh * 0.2 && g.view.bottom - y > vh * 0.9;   // the panorama labels sit low
+    flag(fab, 'is-off', panIn);
+    var on = heroGone && !bookIn && !mapIn && !(panIn && vw <= 860);
     if (on !== dock.classList.contains('is-on')) {
       dock.classList.toggle('is-on', on);
       if (on) { dock.removeAttribute('inert'); dock.style.visibility = ''; }
@@ -1339,31 +1386,104 @@
     }
   }
 
-  function setDusk(d) {
-    var root = document.documentElement;
-    root.style.setProperty('--dusk', d.toFixed(3));
-    if (d >= 0.5) root.setAttribute('data-night', ''); else root.removeAttribute('data-night');
-  }
+  function setDusk() {}   // see .book in the 23 Dec styles
   // phones: a scene's layers are hidden while its section is off screen, so the GPU can free them
   var PHONE_GPU = COARSE && matchMedia('(max-width: 860px)').matches;
   var STAGES = Array.prototype.map.call(document.querySelectorAll('[data-sc-stage]'), function (st) { return { st: st, sec: st.closest('section') }; });
-  function gpuTrim() {
-    if (!PHONE_GPU) return;
-    for (var i = 0; i < STAGES.length; i++) {
-      var r = STAGES[i].sec.getBoundingClientRect(), on = r.bottom > -vh * 0.5 && r.top < vh * 1.5;
+
+  /* ---------- one frame loop (23 Dec 2026). Positions are measured once per layout, not on every frame;
+     the scenes follow a softened scroll position, so a mouse wheel glides instead of stepping;
+     nothing runs while the page stands still. */
+  var GEO = null, Y = scrollY, raf = 0, lastT = 0, TAU = COARSE ? 45 : 90;
+  var viewEl = document.getElementById('view'), aroundEl = document.getElementById('around'), rail = document.querySelector('.view .rail'), railEnd = document.querySelector('.rail__end'), fab = document.querySelector('.wa-fab');
+  if (!reduce) rail.removeAttribute('data-sc-pan');   // the page moves the rail itself, softened
+  var drift = [];
+  function measure() {
+    var y = scrollY;
+    function box(el) { var r = el.getBoundingClientRect(); return { el: el, top: r.top + y, h: r.height, bottom: r.top + y + r.height }; }
+    var g = { sec: sections.map(box), bar: bar.offsetHeight };
+    g.sec.forEach(function (b) { g[b.el.id] = b; });
+    g.stages = STAGES.map(function (s) { return box(s.sec); });
+    g.drift = drift.map(function (d) { var b = box(d.el.parentElement || d.el); b.img = d.el; b.k = d.k; return b; });
+    if (!reduce) {
+      var over = rail.scrollWidth - vw, pad = parseFloat(getComputedStyle(rail).paddingLeft) || 0;
+      var room = Math.max(0, railEnd.offsetLeft - over - pad);   // how far the last line may still travel before it touches the edge
+      g.rail = over > 0 ? over + Math.min(over * 0.04, room) : 0;
+    }
+    GEO = g;
+  }
+  function put(el, k, v) { var c = el.__c || (el.__c = {}); if (c[k] !== v) { c[k] = v; el.style[k] = v; } }
+  function flag(el, cls, on) { var c = el.__f || (el.__f = {}); if (c[cls] !== on) { c[cls] = on; el.classList.toggle(cls, on); } }
+  function at(b, y) { return clamp01((y - b.top) / Math.max(b.h - vh, 1)); }
+  function render(soft, y) {
+    var g = GEO, i;
+    if (PHONE_GPU) for (i = 0; i < STAGES.length; i++) {
+      var sb = g.stages[i], on = sb.bottom - y > -vh * 0.5 && sb.top - y < vh * 1.5;
       if (STAGES[i].on !== on) { STAGES[i].on = on; STAGES[i].st.style.visibility = on ? '' : 'hidden'; }
     }
+    if (g.arrive.bottom - y > -50) heroFrame(at(g.arrive, soft));
+    if (g.rail && g.view.top - y < vh * 1.3 && g.view.bottom - y > -vh * 0.3) put(rail, 'transform', 'translate3d(' + (-g.rail * at(g.view, soft)).toFixed(1) + 'px,0,0)');
+    var s = g.sunset;
+    if (s.top - y < vh * 2.5) sunImages();
+    if (s.top - y < vh * 1.2 && s.bottom - y > -vh * 0.2) sunsetFrame(at(s, soft));
+    else setDusk(s.bottom - y <= -vh * 0.2 ? 1 : 0);
+    for (i = 0; i < g.drift.length; i++) {
+      var d = g.drift[i];
+      if (d.bottom - y < -120 || d.top - y > vh + 120) continue;
+      put(d.img, 'translate', '0 ' + (((d.top + d.h / 2 - soft) - vh / 2) / vh * d.k).toFixed(1) + 'px');
+    }
+    chrome(y, soft);
   }
-  function frame() {
-    gpuTrim();
-    if (arrive.getBoundingClientRect().bottom > -50) heroFrame(prog(arrive));
-    var sr = sunset.getBoundingClientRect();
-    if (sr.top < vh * 1.2 && sr.bottom > -vh * 0.2) sunsetFrame(prog(sunset));
-    else setDusk(sr.bottom <= -vh * 0.2 ? 1 : 0);
-    chrome();
+  function step(now) {
+    raf = 0;
+    if (!GEO) measure();
+    var y = scrollY, gap = y - Y, dt = lastT ? Math.min(50, now - lastT) : 16;
+    if (reduce || Math.abs(gap) < 0.4 || Math.abs(gap) > vh * 3) Y = y; else Y += gap * (1 - Math.exp(-dt / TAU));
+    render(Y, y);
+    if (Y !== y) { lastT = now; wake(); } else lastT = 0;
   }
-  function loop() { frame(); requestAnimationFrame(loop); }
-  addEventListener('resize', function () { vw = innerWidth; vh = stableVH(); placeNight(); });
+  function wake() { if (!raf) raf = requestAnimationFrame(step); }
+  addEventListener('scroll', wake, { passive: true });
+  var seenW = 0;
+  addEventListener('resize', function () {
+    vw = innerWidth; vh = stableVH();
+    if (COARSE && vw === seenW && GEO) return wake();   // only the phone's address bar moved
+    seenW = lockW ? vw : 0; placeNight(); measure(); wake();
+  });
+  if ('ResizeObserver' in window) new ResizeObserver(function () { measure(); wake(); }).observe(document.querySelector('main'));
+
+  /* sunset pictures: only the window around today's sunset point, fetched shortly before the scene */
+  var SUN_W = 0, SUN_X = 0, sunKind = '';
+  function sunWindow() {
+    var phone = vw <= 860 && vh > vw, kind = phone ? 'm' : 'd';
+    if (kind === sunKind) return; sunKind = kind;
+    var list = phone ? [400, 900, 1400, 1900] : [0, 400, 800], focus = phone ? sunX + 100 : lerp(sunX, 1835, 0.3);
+    SUN_W = phone ? 2000 : 3200;
+    SUN_X = list.reduce(function (a, b) { return Math.abs(b + SUN_W / 2 - focus) < Math.abs(a + SUN_W / 2 - focus) ? b : a; });
+    sunLoaded = '';
+  }
+  var sunLoaded = '';
+  function sunImages() {
+    sunWindow(); if (sunLoaded === sunKind) return; sunLoaded = sunKind;
+    [['plDay', 'day'], ['plGold', 'gold'], ['plDusk', 'dusk']].forEach(function (n) {
+      var im = S[n[0]]; im.width = SUN_W; im.style.width = im.style.height = ''; im.src = 'assets/sun/' + n[1] + '-' + sunKind + SUN_X + '.webp';
+      if (im.decode) im.decode().catch(function () {});
+    });
+    if (S.realImg.decode) { S.realImg.loading = 'eager'; S.realImg.decode().catch(function () {}); }
+  }
+
+  /* endless animations: only while on screen */
+  function runOnScreen() {
+    var els = document.querySelectorAll('.stars, .map, .rv-track, .tap-hint, .btn--solid');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('run'); }); return; }
+    var o = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('run', e.isIntersecting); }); }, { rootMargin: '60px' });
+    els.forEach(function (e) { o.observe(e); });
+  }
+  runOnScreen();
+  if (!reduce) setInterval(function () {   // the booking buttons catch the light now and then, without an animation that never ends
+    if (document.hidden) return;
+    document.querySelectorAll('.btn--solid.run').forEach(function (b) { b.classList.remove('shine'); void b.offsetWidth; b.classList.add('shine'); setTimeout(function () { b.classList.remove('shine'); }, 1300); });
+  }, 6500);
 
   if (reduce) { var ps = document.querySelector('.js-pano-stage'); ps.setAttribute('tabindex', '0'); ps.setAttribute('role', 'region'); ps.setAttribute('data-i18n-aria', 'ariaPano'); ps.setAttribute('aria-label', 'Panorama'); }
   /* ================= v3 motion layer. Everything here is additive: with JS off or
@@ -1398,6 +1518,7 @@
     });
     if (!MOTION) return;
     document.querySelectorAll('[data-split]').forEach(splitWords);
+    if (GEO) { measure(); wake(); }
     svg.querySelectorAll('.dot').forEach(function (d, i) { d.style.setProperty('--i', i); });
   }
 
@@ -1469,18 +1590,8 @@
     }
 
     /* gentle drift: photos move a little slower than the page */
-    var drift = Array.prototype.slice.call(document.querySelectorAll('[data-unveil] > img')).map(function (el) { return { el: el, k: 22 }; })
+    drift = Array.prototype.slice.call(document.querySelectorAll('[data-unveil] > img')).map(function (el) { return { el: el, k: 22 }; })
       .concat(Array.prototype.slice.call(document.querySelectorAll('[data-float]')).map(function (el) { return { el: el, k: -46 }; }));
-    (function driftLoop() {
-      var h = innerHeight;
-      for (var j = 0; j < drift.length; j++) {
-        var it = drift[j], r = (it.el.parentElement || it.el).getBoundingClientRect();
-        if (r.bottom < -100 || r.top > h + 100) continue;
-        var t = ((r.top + r.height / 2) - h / 2) / h;
-        it.el.style.translate = '0 ' + (t * it.k).toFixed(1) + 'px';
-      }
-      requestAnimationFrame(driftLoop);
-    })();
 
     document.documentElement.classList.add('motion');
   }
@@ -1508,15 +1619,15 @@
   applyLang(lang);
   ScrollCraft.mount(document.body);
   placeNight();
-  requestAnimationFrame(loop);
-  function relayout() { lockW = 0; dispatchEvent(new Event('resize')); }
+  measure(); wake();
+  function relayout() { lockW = 0; seenW = -1; dispatchEvent(new Event('resize')); }
   if (/[?&]dbg=1/.test(location.search)) {   // on-phone diagnostics: version and the sizes this device reports
     var dbg = document.createElement('pre'); dbg.style.cssText = 'position:fixed;left:6px;top:70px;z-index:999;margin:0;padding:6px 8px;font:11px/1.35 monospace;background:rgb(0 0 0 / .75);color:#7CFC9A;border-radius:6px;pointer-events:none';
     document.body.appendChild(dbg);
     setInterval(function () {
       var st = document.querySelector('.sunset [data-sc-stage]'), pl = document.querySelector('.sunset .pl--day');
       var m = pl && pl.style.transform.match(/scale[(]([^)]+)/), NL = String.fromCharCode(10); if (pl && pl.style.width) m = [0, 'w ' + pl.style.width];
-      dbg.textContent = ['build 25Nov-1626', 'inner ' + innerWidth + 'x' + innerHeight + '  vh used ' + vh, 'stage h ' + (st ? st.clientHeight : '-') + '  coarse ' + COARSE, 'sunset img ' + (pl ? pl.currentSrc.split('/').pop() : '-'), 'scale ' + (m ? m[1] : '-') + '  glitter ' + getComputedStyle(document.querySelector('.glitter')).display].join(NL);
+      dbg.textContent = ['build 23Dec-1158', 'inner ' + innerWidth + 'x' + innerHeight + '  vh used ' + vh, 'stage h ' + (st ? st.clientHeight : '-') + '  coarse ' + COARSE, 'sunset img ' + (pl ? pl.currentSrc.split('/').pop() : '-'), 'scale ' + (m ? m[1] : '-') + '  glitter ' + getComputedStyle(document.querySelector('.glitter')).display].join(NL);
     }, 300);
   }
   addEventListener('load', relayout);
